@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+</head>
+<body>
+    <input type="text" placeholder="Nome" id="nome" required>
+    <input type="email" placeholder="Email" id="email" required>
+    <input type="password" placeholder="Senha" id="senha" required>
+    <input type="number" name="idade" id="idade" placeholder="Idade" required>
+    <input type="button" value="Cadastrar" onclick="cadastrarUsuario()">
+
+    <script>
+        var usuarios = [];
+        function cadastrarUsuario() {
+            var nome = document.querySelector('#nome').value;
+            var email = document.querySelector('#email').value;
+            var senha = document.querySelector('#senha').value;
+            var idade = parseInt(document.querySelector('#idade').value);
+
+            if (nome === '' || email === '' || senha === '') {
+                alert('Por favor, preencha todos os campos.');
+                return;
+            } else {
+                if (idade >= 18) {
+                    if (email.includes('@') && email.includes('.')) {
+                        var usuario = {
+                            nome: nome,
+                            email: email,
+                            senha: senha
+                        };
+                        usuarios.push(usuario);
+                        alert("Cadastro realizado com sucesso!");
+                    } else {
+                        alert("Por favor, insira um email válido.");
+                    }
+                } else {
+                alert("Você precisa ter pelo menos 18 anos para se cadastrar.");
+                }
+            }
+        }
+
+    </script>
+</body>
+</html>
